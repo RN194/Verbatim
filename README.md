@@ -28,6 +28,25 @@ echo "sdk.dir=$HOME/Android/Sdk" > local.properties
 
 Or open the folder in Android Studio and press Run.
 
+### Signed release build
+
+Release APKs are signed when `local.properties` points at a signing properties file kept outside the repo:
+
+```properties
+# local.properties
+releaseSigning=/path/to/verbatim-release.properties
+```
+
+```properties
+# verbatim-release.properties
+storeFile=/path/to/verbatim-release.jks
+storePassword=...
+keyAlias=verbatim
+keyPassword=...
+```
+
+Then run `./gradlew assembleRelease`. The APK is written to `app/build/outputs/apk/release/`. Without the signing file, release builds come out unsigned and debug builds are unaffected.
+
 ## Project layout
 
 ```
